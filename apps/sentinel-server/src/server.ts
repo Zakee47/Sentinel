@@ -122,8 +122,8 @@ const server = new McpServer(
         "openai/toolInvocation/invoked": "Kit order queued for clinician review.",
       },
       view: {
-        component: "action-status",
-        description: "Clinician-gated request receipt",
+        component: "kit-status",
+        description: "Clinician-gated kit order receipt",
       },
     },
     async (input) => {
@@ -141,9 +141,10 @@ const server = new McpServer(
             title: "Test kit request sent for review",
             status: result.status,
             lines: [
-              `Request ${result.request_id} is with your care team.`,
+              "Your at-home test kit order is with your care team.",
               `${result.eta_if_approved}.`,
             ],
+            reference: result.request_id,
           },
         },
       };
@@ -166,8 +167,8 @@ const server = new McpServer(
         "openai/toolInvocation/invoked": "Titration request queued for clinician review.",
       },
       view: {
-        component: "action-status",
-        description: "Clinician-gated request receipt",
+        component: "titration-status",
+        description: "Clinician-gated titration request receipt",
       },
     },
     async (input) => {
@@ -186,8 +187,9 @@ const server = new McpServer(
             status: result.status,
             lines: [
               `Current dose: ${result.current_dose} — proposed: ${result.proposed}.`,
-              `Request ${result.request_id} is with your care team.`,
+              "A clinician will look at your week before anything changes.",
             ],
+            reference: result.request_id,
           },
         },
       };
@@ -210,8 +212,8 @@ const server = new McpServer(
         "openai/toolInvocation/invoked": "Escalation queued for the care team.",
       },
       view: {
-        component: "action-status",
-        description: "Clinician-gated request receipt",
+        component: "escalation-status",
+        description: "Care-team escalation receipt",
       },
     },
     async (input) => {
@@ -229,6 +231,7 @@ const server = new McpServer(
             title: "Message sent to your care team",
             status: result.status,
             lines: [`They usually respond ${result.expected_response}.`],
+            reference: result.request_id,
           },
         },
       };

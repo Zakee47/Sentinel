@@ -55,7 +55,14 @@ function Sparkline({ chart }: { chart: Chart }) {
         role="img"
         aria-label={METRIC_LABEL[chart.metric]}
       >
-        <path d={d} fill="none" stroke="var(--em-primary, #2563eb)" strokeWidth={2} />
+        <path
+          d={d}
+          fill="none"
+          stroke="var(--em-primary, #123c63)"
+          strokeWidth={1.5}
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       </svg>
     </div>
   );
@@ -74,22 +81,27 @@ export default function BiomarkersView() {
     return <div>No biomarker interpretation available yet.</div>;
   }
 
+  const mood = result.flags.length > 0 ? "attention" : "steady";
+
   return (
-    <section className="em-card" data-mood="steady" aria-label="Biomarker summary">
+    <section className="em-card" data-mood={mood} aria-label="Biomarker summary">
       <h2 className="em-card-greeting">{result.headline}</h2>
-      <p style={{ color: "var(--em-ink)", fontSize: 14, lineHeight: 1.5 }}>{result.detail}</p>
+      <p style={{ color: "var(--em-ink)", fontSize: 15, lineHeight: "24px", margin: 0 }}>
+        {result.detail}
+      </p>
       {result.flags.length > 0 && (
         <div style={{ display: "flex", flexWrap: "wrap", gap: 6, margin: "8px 0 14px" }}>
           {result.flags.map((f) => (
             <span
               key={f}
               style={{
-                fontSize: 12,
-                padding: "3px 10px",
+                fontSize: 12.5,
+                lineHeight: "18px",
+                padding: "4px 12px",
                 borderRadius: "var(--radius-pill, 999px)",
-                background: "var(--em-accent-soft, #eef2ff)",
+                background: "color-mix(in srgb, var(--em-accent) 10%, var(--em-surface))",
                 color: "var(--em-ink)",
-                border: "1px solid var(--em-line, #dde)",
+                border: "1px solid color-mix(in srgb, var(--em-accent) 30%, var(--em-line))",
               }}
             >
               {FLAG_LABEL[f] ?? f}
