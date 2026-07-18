@@ -1,7 +1,6 @@
 {
   "extends": "skybridge/tsconfig",
   "compilerOptions": {
-    "noEmit": true,
     "paths": {
       "@/*": ["./src/*"]
     }
