@@ -90,6 +90,10 @@ const server = new McpServer(
         "openai/toolInvocation/invoking": "Reading the last 72 hours of biomarkers…",
         "openai/toolInvocation/invoked": "Biomarkers interpreted.",
       },
+      view: {
+        component: "biomarkers",
+        description: "Plain-language biomarker summary with trend sparklines",
+      },
     },
     async (input) => {
       audit.append("interpret_biomarkers", "mcp", input);
@@ -97,6 +101,7 @@ const server = new McpServer(
       return {
         structuredContent: result,
         content: [{ type: "text", text: `${result.headline}\n\n${result.detail}` }],
+        _meta: { result },
       };
     }
   )
@@ -116,6 +121,10 @@ const server = new McpServer(
         "openai/toolInvocation/invoking": "Drafting the kit order for clinician review…",
         "openai/toolInvocation/invoked": "Kit order queued for clinician review.",
       },
+      view: {
+        component: "action-status",
+        description: "Clinician-gated request receipt",
+      },
     },
     async (input) => {
       const result = orderTestKit(input, deps);
@@ -127,6 +136,16 @@ const server = new McpServer(
             text: `Kit order drafted (${result.request_id}) — status: ${result.status}. ${result.eta_if_approved}.`,
           },
         ],
+        _meta: {
+          receipt: {
+            title: "Test kit request sent for review",
+            status: result.status,
+            lines: [
+              `Request ${result.request_id} is with your care team.`,
+              `${result.eta_if_approved}.`,
+            ],
+          },
+        },
       };
     }
   )
@@ -146,6 +165,10 @@ const server = new McpServer(
         "openai/toolInvocation/invoking": "Drafting the titration request for clinician review…",
         "openai/toolInvocation/invoked": "Titration request queued for clinician review.",
       },
+      view: {
+        component: "action-status",
+        description: "Clinician-gated request receipt",
+      },
     },
     async (input) => {
       const result = requestTitration(input, deps);
@@ -157,6 +180,16 @@ const server = new McpServer(
             text: `Titration request drafted (${result.request_id}) — status: ${result.status}. Current: ${result.current_dose}; proposed: ${result.proposed}.`,
           },
         ],
+        _meta: {
+          receipt: {
+            title: "Dose-change request sent for review",
+            status: result.status,
+            lines: [
+              `Current dose: ${result.current_dose} — proposed: ${result.proposed}.`,
+              `Request ${result.request_id} is with your care team.`,
+            ],
+          },
+        },
       };
     }
   )
@@ -176,6 +209,10 @@ const server = new McpServer(
         "openai/toolInvocation/invoking": "Sending to the care team…",
         "openai/toolInvocation/invoked": "Escalation queued for the care team.",
       },
+      view: {
+        component: "action-status",
+        description: "Clinician-gated request receipt",
+      },
     },
     async (input) => {
       const result = escalateToClinician(input, deps);
@@ -187,6 +224,13 @@ const server = new McpServer(
             text: `Escalation ${result.request_id} queued — the care team responds ${result.expected_response}.`,
           },
         ],
+        _meta: {
+          receipt: {
+            title: "Message sent to your care team",
+            status: result.status,
+            lines: [`They usually respond ${result.expected_response}.`],
+          },
+        },
       };
     }
   );

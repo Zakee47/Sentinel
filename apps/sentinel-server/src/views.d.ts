@@ -5,6 +5,8 @@ export {};
 
 declare module "skybridge/server" {
   interface ViewNameRegistry {
+    "action-status": true;
+    "biomarkers": true;
     "daily-card": true;
   }
 }
