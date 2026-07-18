@@ -96,3 +96,14 @@ export function correlate(
     }
   }
 }
+
+// ── Surface contract (src/signals.ts DetectorModule) ─────────────────────────
+// One combined detector consumed by the patient-surface loader: runs all three
+// detectors plus correlation over the simulator's cumulative window.
+export const detectors = [
+  (
+    window: SignalWindow,
+    ctx: { patient_ref: string; now: string }
+  ): SentinelEvent[] =>
+    runDetectors(window, { now: ctx.now, patient_ref: ctx.patient_ref }),
+];
