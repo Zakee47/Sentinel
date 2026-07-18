@@ -5,6 +5,10 @@ export {};
 
 declare module "skybridge/server" {
   interface ViewNameRegistry {
+    "biomarkers": true;
     "daily-card": true;
+    "escalation-status": true;
+    "kit-status": true;
+    "titration-status": true;
   }
 }

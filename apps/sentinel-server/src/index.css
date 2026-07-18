@@ -4,6 +4,6 @@
 body {
   margin: 0;
   font-family: var(--font-body, system-ui, sans-serif);
-  background: var(--em-bg, #fff);
-  color: var(--em-ink, #111);
+  background: var(--em-paper, #fafbfc);
+  color: var(--em-ink, #0e1b2c);
 }

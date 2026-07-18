@@ -6,7 +6,7 @@ import {
   renderBlock,
   type ActionHandler,
   type CheckinHandler,
-} from "./blocks";
+} from "./blocks.js";
 
 export {
   TrendBlock,
@@ -16,8 +16,8 @@ export {
   StatusBlock,
   CelebrateBlock,
   renderBlock,
-} from "./blocks";
-export type { ActionHandler, CheckinHandler } from "./blocks";
+} from "./blocks.js";
+export type { ActionHandler, CheckinHandler } from "./blocks.js";
 
 export type DailyCardProps = {
   spec: CardSpec;
