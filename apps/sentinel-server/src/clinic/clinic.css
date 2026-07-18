@@ -1,0 +1,187 @@
+/* Clinician queue — dense, calm, tabular (PRD §6.4). All colors via tokens.css. */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--em-paper);
+  color: var(--em-ink);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 24px;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: calc(var(--space) * 2) calc(var(--space) * 3);
+  background: var(--em-surface);
+  border-bottom: 1px solid var(--em-line);
+}
+.brand { font-size: 15px; color: var(--em-primary); }
+.brand-sub { color: var(--em-muted); font-weight: 400; margin-left: var(--space); }
+.clinician { font-family: var(--font-display); font-size: 16px; }
+
+main {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: calc(var(--space) * 3);
+}
+
+h1 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  margin: 0 0 calc(var(--space) * 2);
+}
+.inbox-count { color: var(--em-muted); font-family: var(--font-data); font-size: 12.5px; }
+
+/* ---------- inbox ---------- */
+.inbox {
+  background: var(--em-surface);
+  border: 1px solid var(--em-line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.row {
+  display: grid;
+  grid-template-columns: 200px 28px 1fr 90px;
+  gap: calc(var(--space) * 2);
+  align-items: center;
+  width: 100%;
+  padding: calc(var(--space) * 1.5) calc(var(--space) * 2);
+  border: 0;
+  border-bottom: 1px solid var(--em-line);
+  background: transparent;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+.row:last-child { border-bottom: 0; }
+.row:hover { background: var(--em-paper); }
+.row:focus-visible { outline: 2px solid var(--em-accent); outline-offset: 2px; }
+.row-patient { display: flex; align-items: center; gap: var(--space); min-width: 0; }
+.req-icon { font-size: 16px; }
+.patient-name { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sev-dot { width: 10px; height: 10px; border-radius: var(--radius-pill); justify-self: center; }
+.sev-attention { background: var(--em-accent); }
+.sev-urgent { background: var(--em-accent); outline: 2px solid var(--em-accent); outline-offset: 2px; }
+.sev-info { background: var(--em-muted); }
+.row-summary {
+  color: var(--em-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 14px;
+  line-height: 20px;
+}
+.row-age { font-family: var(--font-data); font-size: 12.5px; color: var(--em-muted); text-align: right; }
+.row-status { font-family: var(--font-data); font-size: 12.5px; }
+.status-approved, .status-adjusted { color: var(--em-positive); }
+.status-declined { color: var(--em-muted); }
+.empty { padding: calc(var(--space) * 4); color: var(--em-muted); text-align: center; }
+
+/* ---------- detail ---------- */
+.back {
+  background: none;
+  border: 0;
+  color: var(--em-primary);
+  font: inherit;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: calc(var(--space) * 2);
+}
+.back:focus-visible { outline: 2px solid var(--em-accent); outline-offset: 2px; }
+
+.detail-head { display: flex; align-items: baseline; gap: calc(var(--space) * 2); margin-bottom: var(--space); }
+.detail-head .meta { color: var(--em-muted); font-family: var(--font-data); font-size: 12.5px; }
+
+.panel {
+  background: var(--em-surface);
+  border: 1px solid var(--em-line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: calc(var(--space) * 2);
+  margin-bottom: calc(var(--space) * 2);
+}
+.panel h2 { font-size: 15px; line-height: 22px; font-weight: 600; margin: 0 0 var(--space); }
+
+.evidence-chart { display: block; }
+
+.draft {
+  border-left: 3px solid var(--em-primary);
+  margin: 0;
+  padding: var(--space) calc(var(--space) * 2);
+  color: var(--em-ink);
+}
+.draft-attr { color: var(--em-muted); font-size: 12.5px; line-height: 18px; display: block; margin-bottom: 4px; }
+
+.bundle { list-style: none; margin: var(--space) 0 0; padding: 0; }
+.bundle li { display: flex; gap: var(--space); padding: 4px 0; align-items: baseline; }
+.bundle .tool { font-family: var(--font-data); font-size: 12.5px; color: var(--em-muted); min-width: 140px; }
+
+.event-list { list-style: none; margin: 0; padding: 0; }
+.event-list li { display: flex; gap: calc(var(--space) * 2); padding: var(--space) 0; border-bottom: 1px solid var(--em-line); align-items: baseline; }
+.event-list li:last-child { border-bottom: 0; }
+.event-kind { font-family: var(--font-data); font-size: 12.5px; color: var(--em-accent); min-width: 170px; }
+.event-summary { color: var(--em-muted); font-size: 14px; line-height: 20px; }
+
+/* ---------- actions ---------- */
+.actions { display: flex; gap: calc(var(--space) * 2); align-items: center; }
+.btn-approve {
+  background: var(--em-primary);
+  color: var(--em-surface);
+  border: 0;
+  border-radius: var(--radius-pill);
+  padding: 10px calc(var(--space) * 3);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 44px;
+}
+.btn-adjust {
+  background: var(--em-surface);
+  color: var(--em-primary);
+  border: 1px solid var(--em-line);
+  border-radius: var(--radius-pill);
+  padding: 10px calc(var(--space) * 3);
+  font: inherit;
+  cursor: pointer;
+  min-height: 44px;
+}
+.btn-decline {
+  background: none;
+  border: 0;
+  color: var(--em-muted);
+  font: inherit;
+  cursor: pointer;
+  min-height: 44px;
+}
+.actions button:focus-visible { outline: 2px solid var(--em-accent); outline-offset: 2px; }
+
+.note-field { margin-top: calc(var(--space) * 2); }
+.note-field textarea {
+  width: 100%;
+  min-height: 80px;
+  border: 1px solid var(--em-line);
+  border-radius: var(--radius);
+  padding: var(--space);
+  font: inherit;
+  color: var(--em-ink);
+  background: var(--em-surface);
+  resize: vertical;
+}
+.note-field textarea:focus-visible { outline: 2px solid var(--em-accent); outline-offset: 2px; }
+.note-actions { display: flex; gap: var(--space); margin-top: var(--space); }
+
+.stamp {
+  font-family: var(--font-data);
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--em-positive);
+}
+.stamp.declined { color: var(--em-muted); }
+.clinician-note-view { color: var(--em-muted); font-size: 14px; margin-top: var(--space); }

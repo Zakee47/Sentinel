@@ -21,6 +21,7 @@ import {
   type ToolDeps,
 } from "./lib/tools.js";
 import { registerRestRoutes } from "./rest.js";
+import { mountClinic } from "./routes/clinic.js";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const APP_ROOT = join(__dirname, "..");
@@ -191,6 +192,7 @@ const server = new McpServer(
   );
 
 registerRestRoutes(server.express, queue, events);
+mountClinic(server.express, queue);
 
 export default await server.run();
 
