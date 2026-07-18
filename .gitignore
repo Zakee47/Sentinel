@@ -6,5 +6,7 @@ dist/
 .DS_Store
 audit.log.json
 queue-store.json
+.skybridge/
 .turbo/
 coverage/
+*.tsbuildinfo

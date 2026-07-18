@@ -1,0 +1,9 @@
+/* Global view styles. Design tokens come from @sentinel/card-ui/tokens.css (PRD §6). */
+@import "@sentinel/card-ui/tokens.css";
+
+body {
+  margin: 0;
+  font-family: var(--font-body, system-ui, sans-serif);
+  background: var(--em-bg, #fff);
+  color: var(--em-ink, #111);
+}

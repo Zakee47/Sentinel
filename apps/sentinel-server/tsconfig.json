@@ -1,7 +1,10 @@
 {
-  "extends": "../../tsconfig.base.json",
+  "extends": "skybridge/tsconfig",
   "compilerOptions": {
-    "types": ["node"]
+    "noEmit": true,
+    "paths": {
+      "@/*": ["./src/*"]
+    }
   },
-  "include": ["src"]
+  "include": ["src", ".skybridge/**/*.d.ts"]
 }
