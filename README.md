@@ -1,10 +1,22 @@
 # eMed Sentinel
 
-**A three-layer standing care agent for at-home chronic condition management** — hypertension, type 2 diabetes, and GLP-1 weight care. Sentinel watches a patient's vitals continuously on their own device, surfaces a calm daily care card, and lets AI assistants (Claude / ChatGPT) act as the patient's conversation surface — with every clinical action gated behind human clinician review.
+**A standing care agent for chronic conditions — an AI that watches privately, explains simply, and acts only through a clinician.**
 
 Full product spec: [docs/PRD.md](docs/PRD.md) · Demo script: [docs/runbook.md](docs/runbook.md)
 
-## Architecture
+## The problem
+
+Chronic care at home is failing in three specific ways:
+
+1. **Missed critical signals.** At-home biomarker monitoring is inadequate — a building blood-pressure morning surge or a drifting glucose trend is individually dismissible and collectively dangerous, and nobody is watching between appointments.
+2. **The adherence cliff.** Half of GLP-1 patients quit in year one, mostly in weeks 4–8 when side effects peak — taking their diabetes and blood-pressure gains with them. Nausea, a skipped dose, and fading engagement are all detectable *before* the patient gives up.
+3. **AI that can interpret but not act.** ChatGPT Health, Copilot Health and Google Health Coach can read health data, but they can't titrate a dose, dispatch a test kit, or reach a clinician. And patients rightly don't want to stream raw vitals to a cloud LLM.
+
+Meet **Sarah, 52** — metabolic syndrome: obesity, type 2 diabetes, hypertension, week 5 of a GLP-1 (Mounjaro) escalation. All three failure modes are hitting her at once. She's the single patient this whole system is built around.
+
+## The solution
+
+Sentinel is three layers, each solving one of those problems:
 
 ```
 ┌─────────────────────────┐   de-identified events only   ┌──────────────────────────┐
@@ -21,9 +33,17 @@ Full product spec: [docs/PRD.md](docs/PRD.md) · Demo script: [docs/runbook.md](
                               └──────────────────────────┘
 ```
 
-- **Layer 1 — On-device Sentinel**: raw biometrics (BP, CGM glucose, weight, GLP-1 doses, activity) never leave the browser. Detectors for BP morning surge, glucose trend, and GLP-1 disengagement run locally; free text is PII-redacted by on-device OpenMed models before any network call.
-- **Layer 2 — Daily Card**: a generative patient UI rendered from validated `CardSpec` JSON (6 block types, 4 states: steady / attention / in-Claude / resolved). Calm, non-alarmist, one primary action max.
-- **Layer 3 — MCP clinical actuator**: a Skybridge MCP server exposing 5 tools that Claude/ChatGPT can call. Read tools return CardSpecs (rendered as a visual app view in the chat); action tools never execute — they queue items for clinician approval and append to `audit.log.json`.
+### Layer 1 — the missed signal, caught on-device *(→ problem 1)*
+
+An on-device Sentinel runs entirely in the patient's browser: it replays BP, CGM glucose, weight, dose-log and activity streams, and fuses them through three local detectors — **BP morning surge**, **glucose trend**, and **GLP-1 disengagement** (missed dose + stopped weight logging + activity drop). Raw vitals never leave the device; free text is stripped of PII by local OpenMed NER models *before* any network call. Only when a pattern confirms does a de-identified summary leave — and the "quiet pulse" privacy pill shows exactly when ("0 bytes left this device" → "Summary shared — identifiers removed"). Airplane mode proves it.
+
+### Layer 2 — a care surface that meets the patient where they are *(→ problem 2)*
+
+Instead of a static app, Sarah gets a **Daily Card** generated from validated `CardSpec` JSON: on a hard week it leads with her –4.2 kg five-week weight trend (the reason to stay), a BP status chip, "dose with evening meal" guidance, and exactly one primary action — "Ask my care team about slowing the dose." Calm, non-alarmist, adherence-first. Four states: steady → attention → in-Claude → resolved.
+
+### Layer 3 — the action layer, gated by a clinician *(→ problem 3)*
+
+A Skybridge MCP server makes eMed the **clinical actuator any AI assistant can call**. Sarah asks Claude *"should I stop taking Mounjaro?"* — Claude calls `interpret_biomarkers`, and the Daily Card renders natively inside the conversation with a plain-language answer: *slower, not stopped*. Every action tool (`order_test_kit`, `request_titration`, `escalate_to_clinician`) never executes — it drafts a composite item into the clinician review queue with a fused three-lane evidence timeline (BP / glucose / adherence). Dr Patel approves in one tap at `/clinic`; the card flips to resolved. No appointment happened, and no AI acted alone.
 
 ## Who it's for
 
@@ -101,7 +121,7 @@ Action tools **never execute** — they return `pending_clinician_review` / `que
 1. Open the patient app, hit **Jump to day 9** — all three detectors fire (BP morning surge ↔ headache correlation, glucose trend, GLP-1 disengagement).
 2. Watch the privacy pill: only de-identified aggregate events leave the device (try airplane mode to prove it).
 3. The Daily Card flips to **attention**; ask Claude about it via the MCP tools.
-4. A clinician opens `/clinic`, reviews the three-lane evidence chart, and **Approves** the titration.
-5. The patient's card flips to **resolved**.
+4. A clinician opens `/clinic`, reviews the three-lane evidence chart, and **Approves** the titration hold.
+5. The patient's card flips to **resolved** — "Dr Patel has slowed your plan — this is normal, and you're doing well."
 
 Full script with talking points: [docs/runbook.md](docs/runbook.md).
