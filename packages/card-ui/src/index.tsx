@@ -1,26 +1,41 @@
-// Session 0 stub. Workstream B builds the full CardSpec renderer here:
-// component registry for every CardBlock type, styled via tokens.css (PRD §4 B task 1-2).
+// CardSpec generative-UI renderer (PRD P0-2, §6).
+// Dependency-light: React + tokens.css + card.css only, so it mounts in both
+// sentinel-web and as a Skybridge MCP App view.
 import type { CardSpec } from "@sentinel/shared-types";
+import {
+  renderBlock,
+  type ActionHandler,
+  type CheckinHandler,
+} from "./blocks";
 
-export function DailyCard({ spec }: { spec: CardSpec }) {
+export {
+  TrendBlock,
+  ActionBlock,
+  GuidanceBlock,
+  CheckinBlock,
+  StatusBlock,
+  CelebrateBlock,
+  renderBlock,
+} from "./blocks";
+export type { ActionHandler, CheckinHandler } from "./blocks";
+
+export type DailyCardProps = {
+  spec: CardSpec;
+  onAction?: ActionHandler;
+  onCheckin?: CheckinHandler;
+};
+
+export function DailyCard({ spec, onAction, onCheckin }: DailyCardProps) {
   return (
     <section
-      style={{
-        maxWidth: 420,
-        background: "var(--em-surface)",
-        borderRadius: "var(--radius)",
-        boxShadow: "var(--shadow)",
-        border: "1px solid var(--em-line)",
-        padding: "calc(var(--space) * 3)",
-      }}
+      className="em-card"
+      data-mood={spec.mood}
       aria-label={spec.greeting}
     >
-      <h2 style={{ fontFamily: "var(--font-display)", color: "var(--em-ink)" }}>
-        {spec.greeting}
-      </h2>
-      <pre style={{ fontFamily: "var(--font-data)", fontSize: 12, overflowX: "auto" }}>
-        {JSON.stringify(spec.blocks, null, 2)}
-      </pre>
+      <h2 className="em-card-greeting">{spec.greeting}</h2>
+      {spec.blocks.map((block, i) =>
+        renderBlock(block, `${spec.card_id}-${i}`, { onAction, onCheckin })
+      )}
     </section>
   );
 }
