@@ -14,6 +14,12 @@ importers:
 
   apps/sentinel-server:
     dependencies:
+      '@medplum/core':
+        specifier: ^5.1.26
+        version: 5.1.26
+      '@medplum/fhirtypes':
+        specifier: ^5.1.26
+        version: 5.1.26
       '@sentinel/shared-types':
         specifier: workspace:*
         version: link:../../packages/shared-types
@@ -656,6 +662,19 @@ packages:
 
   '@jridgewell/trace-mapping@0.3.31':
     resolution: {integrity: sha512-zzNR+SdQSDJzc8joaeP8QQoCQr8NuYx2dIIytl1QeBEZHJ9uW6hebsrYgbz8hJwUQao3TWCMtmfV8Nu1twOLAw==}
+
+  '@medplum/core@5.1.26':
+    resolution: {integrity: sha512-RCmxog7DSDip+Nobje8I3a3h2T/ioGsTyijmcHKtwt28uxs5ZsW3yOxpy11mdHd/aVi5C9FaLazEGh8EvO2uMg==}
+    engines: {node: ^22.18.0 || >=24.2.0}
+    peerDependencies:
+      pdfmake: ^0.2.5
+    peerDependenciesMeta:
+      pdfmake:
+        optional: true
+
+  '@medplum/fhirtypes@5.1.26':
+    resolution: {integrity: sha512-o0nN+/bk0xL2IgEaXybj3MzWB74gwQHlDoCXNmIfsXX9Jm7k6V7ayU9NzXaVYyd2Fd3h/Vodk3pfFqt5wIYLLQ==}
+    engines: {node: ^22.18.0 || >=24.2.0}
 
   '@rolldown/pluginutils@1.0.0-beta.27':
     resolution: {integrity: sha512-+d0F4MKMCbeVUJwG96uQ4SgAznZNSq93I3V+9NHA4OpvqG8mRCpGdKmK8l/dl02h2CCDHwW2FqilnTyDcAnqjA==}
@@ -1938,6 +1957,10 @@ snapshots:
     dependencies:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.5
+
+  '@medplum/core@5.1.26': {}
+
+  '@medplum/fhirtypes@5.1.26': {}
 
   '@rolldown/pluginutils@1.0.0-beta.27': {}
 
