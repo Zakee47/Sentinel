@@ -12,7 +12,8 @@
     "lint": "pnpm -r lint",
     "test": "pnpm -r test",
     "fixtures:signals": "node scripts/generate-signals.mjs",
-    "demo": "node scripts/demo.mjs"
+    "demo": "node scripts/demo.mjs",
+    "models:download": "node scripts/download-models.mjs"
   },
   "devDependencies": {
     "concurrently": "^9.1.0"
