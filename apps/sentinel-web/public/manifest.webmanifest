@@ -1,0 +1,17 @@
+{
+  "name": "eMed Sentinel",
+  "short_name": "Sentinel",
+  "description": "On-device standing care agent — biomarkers watched privately, nothing raw leaves the device.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FAFBFC",
+  "theme_color": "#0E1B2C",
+  "icons": [
+    {
+      "src": "/icons/sentinel.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

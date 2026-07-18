@@ -9,6 +9,7 @@
     "test": "vitest run --passWithNoTests"
   },
   "dependencies": {
+    "@huggingface/transformers": "^3.5.2",
     "@sentinel/card-ui": "workspace:*",
     "@sentinel/shared-types": "workspace:*",
     "react": "^18.3.1",

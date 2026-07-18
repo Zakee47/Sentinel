@@ -8,3 +8,5 @@ audit.log.json
 queue-store.json
 .turbo/
 coverage/
+# prefetched OpenMed ONNX weights (scripts/download-models.mjs), ~260 MB
+apps/sentinel-web/public/models/
