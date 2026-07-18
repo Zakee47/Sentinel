@@ -6,6 +6,8 @@
     "dev": "skybridge dev -p 3001 --no-open",
     "dev:tunnel": "skybridge dev -p 3001 --no-open --tunnel",
     "build": "tsc --noEmit",
+    "build:prod": "skybridge build",
+    "start:prod": "NODE_OPTIONS=--import=tsx skybridge start",
     "typecheck": "tsc --noEmit",
     "test": "vitest run"
   },
@@ -19,6 +21,7 @@
     "react": "^19.2.4",
     "react-dom": "^19.2.4",
     "skybridge": "^1.2.7",
+    "tsx": "^4.19.2",
     "zod": "^3.24.1"
   },
   "devDependencies": {
@@ -29,7 +32,6 @@
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.1",
     "nodemon": "^3.1.9",
-    "tsx": "^4.19.2",
     "typescript": "^5.7.2",
     "vite": "^8.0.3",
     "vitest": "^2.1.8"
