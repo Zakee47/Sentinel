@@ -1,0 +1,686 @@
+{
+  "id": "q_composite_act3_001",
+  "created_at": "2026-07-17T18:45:00.000Z",
+  "patient_ref": "pat_sarah_001",
+  "patient_display": "Sarah Mitchell, 52",
+  "origin": "mcp_tool",
+  "request": {
+    "tool": "request_titration",
+    "input": {
+      "patient_ref": "pat_sarah_001",
+      "direction": "hold",
+      "rationale": "Moderate GI side effects and near-missed dose in week 5 of escalation; BP morning surge and mild dawn glucose elevation argue for slowing, not stopping.",
+      "evidence_event_ids": [
+        "evt_01J9BPSURGE0000000000000001",
+        "evt_01J9DISENGAGE000000000000002",
+        "evt_01J9VOICENOTE000000000000003",
+        "evt_01J9GLUCOSE00000000000000004"
+      ],
+      "bundle": [
+        {
+          "tool": "request_titration",
+          "summary": "Hold tirzepatide at 5mg for an extra 2 weeks + anti-nausea guidance"
+        },
+        {
+          "tool": "order_test_kit",
+          "summary": "HbA1c confirmatory kit (home, ~5 min)"
+        },
+        {
+          "tool": "order_test_kit",
+          "summary": "7-day BP monitoring focus (morning readings)"
+        }
+      ]
+    }
+  },
+  "evidence": {
+    "events": [
+      {
+        "id": "evt_01J9BPSURGE0000000000000001",
+        "patient_ref": "pat_sarah_001",
+        "created_at": "2026-07-17T07:45:00.000Z",
+        "source": "bp_detector",
+        "severity": "attention",
+        "condition": "hypertension",
+        "kind": "bp_pattern",
+        "summary": "Three consecutive morning BP readings at or above 150/95 with a mild resting heart-rate rise; morning-surge pattern confirmed on-device.",
+        "entities": [],
+        "metrics": {
+          "bp_mornings": [
+            {
+              "systolic": 150,
+              "diastolic": 95
+            },
+            {
+              "systolic": 150,
+              "diastolic": 95
+            },
+            {
+              "systolic": 151,
+              "diastolic": 96
+            }
+          ],
+          "trend": "rising",
+          "window_hours": 72
+        },
+        "redaction": {
+          "pii_types_removed": [],
+          "bytes_left_device": 0
+        }
+      },
+      {
+        "id": "evt_01J9DISENGAGE000000000000002",
+        "patient_ref": "pat_sarah_001",
+        "created_at": "2026-07-16T09:00:00.000Z",
+        "source": "disengagement_detector",
+        "severity": "attention",
+        "condition": "glp1_program",
+        "kind": "disengagement_pattern",
+        "summary": "Week-5 Wednesday tirzepatide dose window passed unconfirmed; weight logging stopped 4 days ago and daily activity is down about 40%.",
+        "entities": [],
+        "metrics": {
+          "weight_kg_delta_program": -4.2,
+          "days_since_last_log": 4,
+          "dose_confirmed": false,
+          "trend": "falling",
+          "window_hours": 96
+        },
+        "redaction": {
+          "pii_types_removed": [],
+          "bytes_left_device": 0
+        }
+      },
+      {
+        "id": "evt_01J9VOICENOTE000000000000003",
+        "patient_ref": "pat_sarah_001",
+        "created_at": "2026-07-17T18:30:00.000Z",
+        "source": "voice_note",
+        "severity": "attention",
+        "condition": "glp1_program",
+        "kind": "side_effect",
+        "summary": "Patient voice note: evening nausea since the dose increase, nearly skipped this week's injection, and morning headaches that correlate with the BP surge flag.",
+        "entities": [
+          {
+            "text": "queasy",
+            "label": "SYMPTOM",
+            "score": 0.94,
+            "span": [
+              10,
+              16
+            ]
+          },
+          {
+            "text": "pen",
+            "label": "DRUG",
+            "score": 0.88,
+            "span": [
+              52,
+              55
+            ]
+          },
+          {
+            "text": "jab",
+            "label": "DRUG",
+            "score": 0.86,
+            "span": [
+              91,
+              94
+            ]
+          },
+          {
+            "text": "head's been a bit thumpy",
+            "label": "SYMPTOM",
+            "score": 0.9,
+            "span": [
+              99,
+              123
+            ]
+          }
+        ],
+        "correlated_event_ids": [
+          "evt_01J9BPSURGE0000000000000001"
+        ],
+        "metrics": {
+          "trend": "stable",
+          "window_hours": 24
+        },
+        "redaction": {
+          "pii_types_removed": [
+            "PERSON",
+            "DATE"
+          ],
+          "bytes_left_device": 0
+        }
+      },
+      {
+        "id": "evt_01J9GLUCOSE00000000000000004",
+        "patient_ref": "pat_sarah_001",
+        "created_at": "2026-07-17T08:10:00.000Z",
+        "source": "glucose_detector",
+        "severity": "attention",
+        "condition": "t2d",
+        "kind": "glucose_pattern",
+        "summary": "Mild dawn glucose elevation on the last two nights; time in range 68% over the last 72 hours, down from baseline.",
+        "entities": [],
+        "correlated_event_ids": [
+          "evt_01J9BPSURGE0000000000000001"
+        ],
+        "metrics": {
+          "time_in_range_pct": 68,
+          "trend": "rising",
+          "window_hours": 72
+        },
+        "redaction": {
+          "pii_types_removed": [],
+          "bytes_left_device": 0
+        }
+      }
+    ],
+    "charts": [
+      {
+        "metric": "bp_systolic",
+        "points": [
+          {
+            "t": "2026-07-09T07:30:00.000Z",
+            "v": 138
+          },
+          {
+            "t": "2026-07-10T07:30:00.000Z",
+            "v": 137
+          },
+          {
+            "t": "2026-07-11T07:30:00.000Z",
+            "v": 138
+          },
+          {
+            "t": "2026-07-12T07:30:00.000Z",
+            "v": 138
+          },
+          {
+            "t": "2026-07-13T07:30:00.000Z",
+            "v": 138
+          },
+          {
+            "t": "2026-07-14T07:30:00.000Z",
+            "v": 139
+          },
+          {
+            "t": "2026-07-15T07:30:00.000Z",
+            "v": 150
+          },
+          {
+            "t": "2026-07-16T07:30:00.000Z",
+            "v": 150
+          },
+          {
+            "t": "2026-07-17T07:30:00.000Z",
+            "v": 151
+          }
+        ]
+      },
+      {
+        "metric": "glucose_mmol",
+        "points": [
+          {
+            "t": "2026-07-09T00:00:00.000Z",
+            "v": 6.4
+          },
+          {
+            "t": "2026-07-09T02:00:00.000Z",
+            "v": 6.3
+          },
+          {
+            "t": "2026-07-09T04:00:00.000Z",
+            "v": 6
+          },
+          {
+            "t": "2026-07-09T06:00:00.000Z",
+            "v": 7.4
+          },
+          {
+            "t": "2026-07-09T08:00:00.000Z",
+            "v": 7.2
+          },
+          {
+            "t": "2026-07-09T10:00:00.000Z",
+            "v": 7.6
+          },
+          {
+            "t": "2026-07-09T12:00:00.000Z",
+            "v": 7.4
+          },
+          {
+            "t": "2026-07-09T14:00:00.000Z",
+            "v": 9.1
+          },
+          {
+            "t": "2026-07-09T16:00:00.000Z",
+            "v": 7
+          },
+          {
+            "t": "2026-07-09T18:00:00.000Z",
+            "v": 7.1
+          },
+          {
+            "t": "2026-07-09T20:00:00.000Z",
+            "v": 9.9
+          },
+          {
+            "t": "2026-07-09T22:00:00.000Z",
+            "v": 7.2
+          },
+          {
+            "t": "2026-07-10T00:00:00.000Z",
+            "v": 6.5
+          },
+          {
+            "t": "2026-07-10T02:00:00.000Z",
+            "v": 6.3
+          },
+          {
+            "t": "2026-07-10T04:00:00.000Z",
+            "v": 6.1
+          },
+          {
+            "t": "2026-07-10T06:00:00.000Z",
+            "v": 6.9
+          },
+          {
+            "t": "2026-07-10T08:00:00.000Z",
+            "v": 7.1
+          },
+          {
+            "t": "2026-07-10T10:00:00.000Z",
+            "v": 7.2
+          },
+          {
+            "t": "2026-07-10T12:00:00.000Z",
+            "v": 7.4
+          },
+          {
+            "t": "2026-07-10T14:00:00.000Z",
+            "v": 9.7
+          },
+          {
+            "t": "2026-07-10T16:00:00.000Z",
+            "v": 7.1
+          },
+          {
+            "t": "2026-07-10T18:00:00.000Z",
+            "v": 7
+          },
+          {
+            "t": "2026-07-10T20:00:00.000Z",
+            "v": 10.1
+          },
+          {
+            "t": "2026-07-10T22:00:00.000Z",
+            "v": 7
+          },
+          {
+            "t": "2026-07-11T00:00:00.000Z",
+            "v": 6.4
+          },
+          {
+            "t": "2026-07-11T02:00:00.000Z",
+            "v": 6.2
+          },
+          {
+            "t": "2026-07-11T04:00:00.000Z",
+            "v": 6.4
+          },
+          {
+            "t": "2026-07-11T06:00:00.000Z",
+            "v": 7
+          },
+          {
+            "t": "2026-07-11T08:00:00.000Z",
+            "v": 7
+          },
+          {
+            "t": "2026-07-11T10:00:00.000Z",
+            "v": 7.6
+          },
+          {
+            "t": "2026-07-11T12:00:00.000Z",
+            "v": 7.4
+          },
+          {
+            "t": "2026-07-11T14:00:00.000Z",
+            "v": 9.6
+          },
+          {
+            "t": "2026-07-11T16:00:00.000Z",
+            "v": 7.5
+          },
+          {
+            "t": "2026-07-11T18:00:00.000Z",
+            "v": 7.1
+          },
+          {
+            "t": "2026-07-11T20:00:00.000Z",
+            "v": 10.1
+          },
+          {
+            "t": "2026-07-11T22:00:00.000Z",
+            "v": 7
+          },
+          {
+            "t": "2026-07-12T00:00:00.000Z",
+            "v": 6.6
+          },
+          {
+            "t": "2026-07-12T02:00:00.000Z",
+            "v": 6.4
+          },
+          {
+            "t": "2026-07-12T04:00:00.000Z",
+            "v": 6.6
+          },
+          {
+            "t": "2026-07-12T06:00:00.000Z",
+            "v": 7.2
+          },
+          {
+            "t": "2026-07-12T08:00:00.000Z",
+            "v": 6.9
+          },
+          {
+            "t": "2026-07-12T10:00:00.000Z",
+            "v": 7.4
+          },
+          {
+            "t": "2026-07-12T12:00:00.000Z",
+            "v": 7.5
+          },
+          {
+            "t": "2026-07-12T14:00:00.000Z",
+            "v": 9.6
+          },
+          {
+            "t": "2026-07-12T16:00:00.000Z",
+            "v": 7.3
+          },
+          {
+            "t": "2026-07-12T18:00:00.000Z",
+            "v": 7.5
+          },
+          {
+            "t": "2026-07-12T20:00:00.000Z",
+            "v": 10
+          },
+          {
+            "t": "2026-07-12T22:00:00.000Z",
+            "v": 7.1
+          },
+          {
+            "t": "2026-07-13T00:00:00.000Z",
+            "v": 6.6
+          },
+          {
+            "t": "2026-07-13T02:00:00.000Z",
+            "v": 6.2
+          },
+          {
+            "t": "2026-07-13T04:00:00.000Z",
+            "v": 6.3
+          },
+          {
+            "t": "2026-07-13T06:00:00.000Z",
+            "v": 7.1
+          },
+          {
+            "t": "2026-07-13T08:00:00.000Z",
+            "v": 7.1
+          },
+          {
+            "t": "2026-07-13T10:00:00.000Z",
+            "v": 7.8
+          },
+          {
+            "t": "2026-07-13T12:00:00.000Z",
+            "v": 7.4
+          },
+          {
+            "t": "2026-07-13T14:00:00.000Z",
+            "v": 9.2
+          },
+          {
+            "t": "2026-07-13T16:00:00.000Z",
+            "v": 7.2
+          },
+          {
+            "t": "2026-07-13T18:00:00.000Z",
+            "v": 7.5
+          },
+          {
+            "t": "2026-07-13T20:00:00.000Z",
+            "v": 10.2
+          },
+          {
+            "t": "2026-07-13T22:00:00.000Z",
+            "v": 6.9
+          },
+          {
+            "t": "2026-07-14T00:00:00.000Z",
+            "v": 6.2
+          },
+          {
+            "t": "2026-07-14T02:00:00.000Z",
+            "v": 6.6
+          },
+          {
+            "t": "2026-07-14T04:00:00.000Z",
+            "v": 6.1
+          },
+          {
+            "t": "2026-07-14T06:00:00.000Z",
+            "v": 7.2
+          },
+          {
+            "t": "2026-07-14T08:00:00.000Z",
+            "v": 7.2
+          },
+          {
+            "t": "2026-07-14T10:00:00.000Z",
+            "v": 7.4
+          },
+          {
+            "t": "2026-07-14T12:00:00.000Z",
+            "v": 7.1
+          },
+          {
+            "t": "2026-07-14T14:00:00.000Z",
+            "v": 9.1
+          },
+          {
+            "t": "2026-07-14T16:00:00.000Z",
+            "v": 7.3
+          },
+          {
+            "t": "2026-07-14T18:00:00.000Z",
+            "v": 7.2
+          },
+          {
+            "t": "2026-07-14T20:00:00.000Z",
+            "v": 10.1
+          },
+          {
+            "t": "2026-07-14T22:00:00.000Z",
+            "v": 7
+          },
+          {
+            "t": "2026-07-15T00:00:00.000Z",
+            "v": 6.6
+          },
+          {
+            "t": "2026-07-15T02:00:00.000Z",
+            "v": 6.6
+          },
+          {
+            "t": "2026-07-15T04:00:00.000Z",
+            "v": 6.5
+          },
+          {
+            "t": "2026-07-15T06:00:00.000Z",
+            "v": 7.4
+          },
+          {
+            "t": "2026-07-15T08:00:00.000Z",
+            "v": 7.1
+          },
+          {
+            "t": "2026-07-15T10:00:00.000Z",
+            "v": 7.6
+          },
+          {
+            "t": "2026-07-15T12:00:00.000Z",
+            "v": 7.1
+          },
+          {
+            "t": "2026-07-15T14:00:00.000Z",
+            "v": 9.5
+          },
+          {
+            "t": "2026-07-15T16:00:00.000Z",
+            "v": 7.2
+          },
+          {
+            "t": "2026-07-15T18:00:00.000Z",
+            "v": 6.9
+          },
+          {
+            "t": "2026-07-15T20:00:00.000Z",
+            "v": 10.2
+          },
+          {
+            "t": "2026-07-15T22:00:00.000Z",
+            "v": 7
+          },
+          {
+            "t": "2026-07-16T00:00:00.000Z",
+            "v": 6
+          },
+          {
+            "t": "2026-07-16T02:00:00.000Z",
+            "v": 6.2
+          },
+          {
+            "t": "2026-07-16T04:00:00.000Z",
+            "v": 6.1
+          },
+          {
+            "t": "2026-07-16T06:00:00.000Z",
+            "v": 7.8
+          },
+          {
+            "t": "2026-07-16T08:00:00.000Z",
+            "v": 8.4
+          },
+          {
+            "t": "2026-07-16T10:00:00.000Z",
+            "v": 7.3
+          },
+          {
+            "t": "2026-07-16T12:00:00.000Z",
+            "v": 7.5
+          },
+          {
+            "t": "2026-07-16T14:00:00.000Z",
+            "v": 9.3
+          },
+          {
+            "t": "2026-07-16T16:00:00.000Z",
+            "v": 7.4
+          },
+          {
+            "t": "2026-07-16T18:00:00.000Z",
+            "v": 7.4
+          },
+          {
+            "t": "2026-07-16T20:00:00.000Z",
+            "v": 10.2
+          },
+          {
+            "t": "2026-07-16T22:00:00.000Z",
+            "v": 7.3
+          },
+          {
+            "t": "2026-07-17T00:00:00.000Z",
+            "v": 6.5
+          },
+          {
+            "t": "2026-07-17T02:00:00.000Z",
+            "v": 6.3
+          },
+          {
+            "t": "2026-07-17T04:00:00.000Z",
+            "v": 6.1
+          },
+          {
+            "t": "2026-07-17T06:00:00.000Z",
+            "v": 7.6
+          },
+          {
+            "t": "2026-07-17T08:00:00.000Z",
+            "v": 8.8
+          },
+          {
+            "t": "2026-07-17T10:00:00.000Z",
+            "v": 7.5
+          },
+          {
+            "t": "2026-07-17T12:00:00.000Z",
+            "v": 7
+          },
+          {
+            "t": "2026-07-17T14:00:00.000Z",
+            "v": 9.3
+          },
+          {
+            "t": "2026-07-17T16:00:00.000Z",
+            "v": 6.9
+          },
+          {
+            "t": "2026-07-17T18:00:00.000Z",
+            "v": 6.9
+          },
+          {
+            "t": "2026-07-17T20:00:00.000Z",
+            "v": 10.2
+          },
+          {
+            "t": "2026-07-17T22:00:00.000Z",
+            "v": 7.4
+          }
+        ]
+      },
+      {
+        "metric": "weight_kg",
+        "points": [
+          {
+            "t": "2026-07-09T07:45:00.000Z",
+            "v": 92.4
+          },
+          {
+            "t": "2026-07-10T07:45:00.000Z",
+            "v": 92.3
+          },
+          {
+            "t": "2026-07-11T07:45:00.000Z",
+            "v": 92.2
+          },
+          {
+            "t": "2026-07-12T07:45:00.000Z",
+            "v": 92.1
+          },
+          {
+            "t": "2026-07-13T07:45:00.000Z",
+            "v": 92.1
+          }
+        ]
+      }
+    ]
+  },
+  "draft_summary": "Sentinel suggests holding tirzepatide at 5mg for an extra two weeks with anti-nausea guidance, adding a 7-day morning BP monitoring focus, and dispatching a home HbA1c confirmatory kit. Week-5 GI side effects with a near-missed dose, a confirmed morning BP surge, and mild dawn glucose elevation all point to slowing the escalation rather than stopping it.",
+  "status": "pending"
+}
