@@ -1,0 +1,45 @@
+{
+  "card_id": "card_attention_001",
+  "patient_ref": "pat_sarah_001",
+  "generated_at": "2026-07-17T08:05:00Z",
+  "mood": "attention",
+  "greeting": "Morning Sarah — week five is the hardest week, and you're still ahead.",
+  "blocks": [
+    {
+      "type": "trend",
+      "title": "Weight — 5 weeks on programme",
+      "metric": "weight_kg",
+      "unit": "kg",
+      "points": [
+        { "t": "2026-06-12", "v": 96.6 },
+        { "t": "2026-06-19", "v": 95.4 },
+        { "t": "2026-06-26", "v": 94.3 },
+        { "t": "2026-07-03", "v": 93.1 },
+        { "t": "2026-07-10", "v": 92.4 }
+      ],
+      "annotation": "-4.2 kg — the reason to stay with it",
+      "direction": "down"
+    },
+    {
+      "type": "status",
+      "label": "Blood pressure",
+      "state": "pending",
+      "detail": "Morning readings have been a little high — Dr Patel is reviewing your week."
+    },
+    {
+      "type": "guidance",
+      "title": "Today's one small change",
+      "body": "Take your dose in the evening with a lighter dinner — it usually eases the queasiness.",
+      "source": "sentinel"
+    },
+    {
+      "type": "action",
+      "id": "act_ask_team",
+      "label": "Ask my care team about slowing the dose",
+      "sublabel": "No appointment needed",
+      "style": "primary",
+      "mcp_tool": "request_titration",
+      "payload": { "direction": "hold" }
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "resourceType": "Bundle",
+  "id": "sarah-demo-bundle",
+  "type": "collection",
+  "entry": [
+    {
+      "resource": {
+        "resourceType": "Patient",
+        "id": "pat_sarah_001",
+        "identifier": [{ "system": "https://emed.example/patients", "value": "pat_sarah_001" }],
+        "name": [{ "family": "Mitchell", "given": ["Sarah"] }],
+        "gender": "female",
+        "birthDate": "1974-03-14",
+        "telecom": [{ "system": "phone", "value": "+447700900123", "use": "mobile" }]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Condition",
+        "id": "cond-obesity",
+        "subject": { "reference": "Patient/pat_sarah_001" },
+        "code": {
+          "coding": [{ "system": "http://snomed.info/sct", "code": "414916001", "display": "Obesity" }],
+          "text": "Obesity (BMI 34)"
+        },
+        "clinicalStatus": { "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/condition-clinical", "code": "active" }] }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Condition",
+        "id": "cond-t2d",
+        "subject": { "reference": "Patient/pat_sarah_001" },
+        "code": {
+          "coding": [{ "system": "http://snomed.info/sct", "code": "44054006", "display": "Type 2 diabetes mellitus" }],
+          "text": "Type 2 diabetes (HbA1c 7.2%)"
+        },
+        "clinicalStatus": { "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/condition-clinical", "code": "active" }] }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Condition",
+        "id": "cond-htn",
+        "subject": { "reference": "Patient/pat_sarah_001" },
+        "code": {
+          "coding": [{ "system": "http://snomed.info/sct", "code": "38341003", "display": "Hypertensive disorder" }],
+          "text": "Hypertension"
+        },
+        "clinicalStatus": { "coding": [{ "system": "http://terminology.hl7.org/CodeSystem/condition-clinical", "code": "active" }] }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "med-tirzepatide",
+        "status": "active",
+        "intent": "order",
+        "subject": { "reference": "Patient/pat_sarah_001" },
+        "medicationCodeableConcept": { "text": "Mounjaro (tirzepatide) 5mg weekly injection" },
+        "dosageInstruction": [{ "text": "5mg subcutaneously once weekly (week 5; escalated from 2.5mg)" }],
+        "reasonReference": [{ "reference": "Condition/cond-obesity" }, { "reference": "Condition/cond-t2d" }]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "med-metformin",
+        "status": "active",
+        "intent": "order",
+        "subject": { "reference": "Patient/pat_sarah_001" },
+        "medicationCodeableConcept": { "text": "Metformin 500mg" },
+        "dosageInstruction": [{ "text": "500mg orally twice daily with meals" }],
+        "reasonReference": [{ "reference": "Condition/cond-t2d" }]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "MedicationRequest",
+        "id": "med-ramipril",
+        "status": "active",
+        "intent": "order",
+        "subject": { "reference": "Patient/pat_sarah_001" },
+        "medicationCodeableConcept": { "text": "Ramipril 5mg" },
+        "dosageInstruction": [{ "text": "5mg orally once daily in the morning" }],
+        "reasonReference": [{ "reference": "Condition/cond-htn" }]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "CarePlan",
+        "id": "careplan-glp1",
+        "status": "active",
+        "intent": "plan",
+        "subject": { "reference": "Patient/pat_sarah_001" },
+        "title": "eMed GLP-1 weight programme with T2D + BP monitoring add-ons",
+        "description": "Week 5 of GLP-1 titration (2.5mg -> 5mg). Goals: sustained weight loss, HbA1c < 6.5%, morning BP < 135/85. Devices: CGM, BP cuff, smart scale, wearable.",
+        "period": { "start": "2026-06-10" }
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "dr-patel",
+        "name": [{ "family": "Patel", "given": ["Anjali"], "prefix": ["Dr"] }],
+        "qualification": [{ "code": { "text": "GP, eMed clinical team" } }]
+      }
+    },
+    {
+      "resource": {
+        "resourceType": "Practitioner",
+        "id": "nurse-okafor",
+        "name": [{ "family": "Okafor", "given": ["Grace"] }],
+        "qualification": [{ "code": { "text": "Programme nurse, eMed GLP-1 programme" } }]
+      }
+    }
+  ]
+}

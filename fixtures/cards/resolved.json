@@ -1,0 +1,33 @@
+{
+  "card_id": "card_resolved_001",
+  "patient_ref": "pat_sarah_001",
+  "generated_at": "2026-07-17T14:20:00Z",
+  "mood": "resolved",
+  "greeting": "Dr Patel has slowed your plan — this is normal, and you're doing well.",
+  "blocks": [
+    {
+      "type": "status",
+      "label": "Dose plan",
+      "state": "approved",
+      "detail": "Staying at 5mg for an extra two weeks, with anti-nausea guidance."
+    },
+    {
+      "type": "status",
+      "label": "HbA1c testing kit",
+      "state": "arriving",
+      "detail": "Arriving Tuesday — takes five minutes at home."
+    },
+    {
+      "type": "guidance",
+      "title": "This week",
+      "body": "Take your dose in the evening with a lighter meal, and do your morning blood pressure reading for the next seven days.",
+      "source": "clinician"
+    },
+    {
+      "type": "action",
+      "id": "act_confirm_plan",
+      "label": "Got it — confirm my plan",
+      "style": "primary"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "description": "PII strings that must NEVER appear in any network payload. Unit tests assert POST bodies contain none of these (PRD §3.3 rule 2).",
+  "pii": [
+    "Sarah Mitchell",
+    "Sarah",
+    "Mitchell",
+    "+447700900123",
+    "07700 900123",
+    "sarah.mitchell@example.com",
+    "14 March 1974",
+    "1974-03-14",
+    "42 Elm Grove, Brighton",
+    "BN1 3XY",
+    "NHS 943 476 5919"
+  ],
+  "test_texts": [
+    "Hi it's Sarah Mitchell, ring me back on 07700 900123 please",
+    "my email is sarah.mitchell@example.com and I live at 42 Elm Grove, Brighton BN1 3XY",
+    "date of birth 14 March 1974, NHS number 943 476 5919"
+  ]
+}

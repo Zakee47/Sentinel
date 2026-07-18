@@ -1,0 +1,42 @@
+{
+  "card_id": "card_steady_001",
+  "patient_ref": "pat_sarah_001",
+  "generated_at": "2026-07-17T07:30:00Z",
+  "mood": "steady",
+  "greeting": "Morning Sarah — a quiet, steady week so far.",
+  "blocks": [
+    {
+      "type": "trend",
+      "title": "Weight — 5 weeks on programme",
+      "metric": "weight_kg",
+      "unit": "kg",
+      "points": [
+        { "t": "2026-06-12", "v": 96.6 },
+        { "t": "2026-06-19", "v": 95.4 },
+        { "t": "2026-06-26", "v": 94.3 },
+        { "t": "2026-07-03", "v": 93.1 },
+        { "t": "2026-07-10", "v": 92.4 }
+      ],
+      "annotation": "-4.2 kg since you started",
+      "direction": "down"
+    },
+    {
+      "type": "guidance",
+      "title": "This week's focus",
+      "body": "Keep taking your Mounjaro dose on Wednesday evening. Protein at breakfast helps the mid-morning dip.",
+      "source": "care_plan"
+    },
+    {
+      "type": "checkin",
+      "question": "How has your energy been this week?",
+      "options": ["Good", "A bit low", "Very low"],
+      "free_voice": true
+    },
+    {
+      "type": "action",
+      "id": "act_log_weight",
+      "label": "Log this morning's weight",
+      "style": "primary"
+    }
+  ]
+}

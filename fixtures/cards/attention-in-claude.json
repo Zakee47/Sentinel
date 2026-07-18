@@ -1,0 +1,40 @@
+{
+  "card_id": "card_attention_claude_001",
+  "patient_ref": "pat_sarah_001",
+  "generated_at": "2026-07-17T12:40:00Z",
+  "mood": "attention",
+  "greeting": "Sarah, here's what your last three days actually show.",
+  "blocks": [
+    {
+      "type": "trend",
+      "title": "Glucose — last 72 hours",
+      "metric": "glucose_mmol",
+      "unit": "mmol/L",
+      "points": [
+        { "t": "2026-07-15T06:00:00Z", "v": 6.8 },
+        { "t": "2026-07-15T18:00:00Z", "v": 8.9 },
+        { "t": "2026-07-16T06:00:00Z", "v": 7.4 },
+        { "t": "2026-07-16T18:00:00Z", "v": 9.1 },
+        { "t": "2026-07-17T06:00:00Z", "v": 8.2 },
+        { "t": "2026-07-17T10:00:00Z", "v": 7.9 }
+      ],
+      "annotation": "Mild early-morning rise · 68% time in range",
+      "direction": "up"
+    },
+    {
+      "type": "guidance",
+      "title": "What this means",
+      "body": "Staying on your medicine protects both your sugar levels and the blood pressure gains you've made. The answer is a slower dose, not stopping.",
+      "source": "sentinel"
+    },
+    {
+      "type": "action",
+      "id": "act_ask_team_claude",
+      "label": "Ask my care team",
+      "sublabel": "Sends your week to Dr Patel for review",
+      "style": "primary",
+      "mcp_tool": "request_titration",
+      "payload": { "direction": "hold" }
+    }
+  ]
+}

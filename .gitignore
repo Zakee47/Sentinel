@@ -1,0 +1,10 @@
+node_modules/
+dist/
+.env
+.env.local
+*.local
+.DS_Store
+audit.log.json
+queue-store.json
+.turbo/
+coverage/

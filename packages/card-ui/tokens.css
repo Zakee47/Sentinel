@@ -1,0 +1,28 @@
+/* eMed Sentinel design tokens — "night-shift ward" (PRD §6.2).
+   Placeholder brand system; swap official eMed values in THIS FILE ONLY.
+   Do not hardcode colors anywhere else. */
+:root {
+  /* color */
+  --em-ink:        #0E1B2C;   /* primary text, deep clinical navy */
+  --em-paper:      #FAFBFC;   /* app background, near-white cool */
+  --em-surface:    #FFFFFF;   /* cards */
+  --em-line:       #E3E8EF;   /* hairline borders */
+  --em-primary:    #123C63;   /* actions, links — trust navy */
+  --em-accent:     #E8734A;   /* THE one warm accent: attention states, live indicators */
+  --em-positive:   #1D7A5F;   /* in-range, approved, celebrate */
+  --em-muted:      #5B6B7C;   /* secondary text */
+  /* semantic aliases used by CardSpec moods */
+  --mood-steady:   var(--em-primary);
+  --mood-attention:var(--em-accent);
+  --mood-celebrate:var(--em-positive);
+
+  /* type */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body:    "Inter", system-ui, sans-serif;
+  --font-data:    "IBM Plex Mono", monospace;
+
+  --radius: 14px;
+  --radius-pill: 999px;
+  --shadow: 0 1px 2px rgb(14 27 44 / 0.06);
+  --space: 8px;
+}
