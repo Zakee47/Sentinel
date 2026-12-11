@@ -1,10 +1,21 @@
-# eMed Sentinel
+<h1 align="center">eMed Sentinel</h1>
 
-**A standing care agent for chronic conditions — an AI that watches privately, explains simply, and acts only through a clinician.**
+<p align="center">
+  <b>Keep the readings on the device. Put the decision in front of a clinician.</b><br>
+  <sub>On-device signals → an evidence card → a clinician-gated action</sub>
+</p>
 
-Full product spec: [docs/PRD.md](docs/PRD.md) · Demo script: [docs/runbook.md](docs/runbook.md)
+<p align="center"><a href="docs/PRD.md">Product spec</a> · <a href="docs/runbook.md">Demo runbook</a></p>
 
-## The problem
+![eMed Sentinel's local patient device and signal simulator](docs/readme/overview.jpg)
+
+## ▍The demo
+
+![The patient device and canned conversation cards in the actual Sentinel web app](docs/readme/demo.gif)
+
+The capture uses the app's fictional fixture and card-review route. It shows the prototype; no patient data or clinical system is involved.
+
+## ▍The problem
 
 Chronic care at home is failing in three specific ways:
 
@@ -53,7 +64,7 @@ A Skybridge MCP server makes eMed the **clinical actuator any AI assistant can c
 | **Clinician** | Review queue + three-lane evidence chart at `/clinic` |
 | **AI assistant** (Claude/ChatGPT) | MCP client — consumer of the tools, never a decision-maker |
 
-## Quick start
+## ▍Run it
 
 Requires **Node ≥ 22** and pnpm 9.
 
